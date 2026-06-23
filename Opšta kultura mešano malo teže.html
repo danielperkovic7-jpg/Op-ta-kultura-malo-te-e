@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ekspert Kviz: MEŠANE KATEGORIJE TEŽI NIVO</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #2c3e50; padding: 20px; display: flex; justify-content: center; }
+        .box { background: #ecf0f1; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 650px; width: 100%; }
+        .q { font-weight: bold; margin-bottom: 20px; font-size: 1.3em; color: #2c3e50; }
+        .opt { background: #bdc3c7; padding: 15px; margin: 10px 0; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+        .opt:hover { background: #95a5a6; }
+        .correct { background: #27ae60 !important; color: white; }
+        .incorrect { background: #c0392b !important; color: white; }
+        button { width: 100%; padding: 15px; background: #34495e; color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 1.1em; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="box" id="quiz">
+        <div id="cat" style="color:#e67e22; font-size: 0.9em; font-weight: bold; text-transform: uppercase;">Detalji iz romana</div>
+        <div class="q" id="question"></div>
+        <div id="options"></div>
+        <button id="next" disabled>Sledeće pitanje</button>
+    </div>
+    <script>
+        const questions = [
+    // UMETNOST (25)
+    {q: "Koja je ključna razlika između 'sfumato' tehnike i konturnog crteža?", options: ["Neprimetni prelazi tonova", "Upotreba zlatnih listića", "Primena geometrije", "Brzina nanošenja boje"], a: 0, c: "Umetnost"},
+    {q: "Šta u baroknoj arhitekturi označava termin 'horror vacui'?", options: ["Strah od praznog prostora", "Simetriju", "Monohromiju", "Geometrijsku jednostavnost"], a: 0, c: "Umetnost"},
+    {q: "Koju vajarsku tehniku 'non finito' Mikelanđelo koristi?", options: ["Namerno ostavljanje nedovršenog", "Livenje u bronzi", "Poliranje do sjaja", "Duboki reljef"], a: 0, c: "Umetnost"},
+    {q: "Koja je matematička osnova 'zlatnog preseka'?", options: ["Odnos 1 : 1.618", "Odnos 1 : 2", "Fibonačijev niz", "Kvadriranje kruga"], a: 0, c: "Umetnost"},
+    {q: "Koji antički autor je osnova Vitruvijevog kanona?", options: ["Vitruvije", "Platon", "Aristotel", "Ciceron"], a: 0, c: "Umetnost"},
+    {q: "Šta znači termin 'kjaroskuro'?", options: ["Kontrast svetlosti i senke", "Sloj boje", "Perspektivno skraćenje", "Vrsta platna"], a: 0, c: "Umetnost"},
+    {q: "Koji pravac odbacuje reprezentaciju (Mondrijan)?", options: ["Neoplastičizam", "Fovizam", "Dadaizam", "Nadrealizam"], a: 0, c: "Umetnost"},
+    {q: "Šta je 'trompe l'oeil'?", options: ["Varalica oka", "Fresko", "Enkaustika", "Mozaik"], a: 0, c: "Umetnost"},
+    {q: "Šta karakteriše fovističku paletu?", options: ["Arbitrarna upotreba boja", "Prirodna paleta", "Monohromija", "Primarne boje"], a: 0, c: "Umetnost"},
+    {q: "Ko je autor 'O duhovnom u umetnosti'?", options: ["Vasilij Kandinski", "Pikaso", "Dali", "Matis"], a: 0, c: "Umetnost"},
+    {q: "Šta je tenebrizam?", options: ["Ekstremna tama kao pozadina", "Korišćenje ogledala", "Svetli pejzaži", "Hladne boje"], a: 0, c: "Umetnost"},
+    {q: "Kako se zove prelazni period gotika-renesansa?", options: ["Protorodjenje", "Manirizam", "Barok", "Rokoko"], a: 0, c: "Umetnost"},
+    {q: "Šta znači 'Memento mori'?", options: ["Simbol prolaznosti", "Portret vladara", "Arhitektonski plan", "Oblik"], a: 0, c: "Umetnost"},
+    {q: "Ko je predvodnik Bauhausa?", options: ["Valter Gropijus", "Le Korbizje", "Mies van der Rohe", "Frank Lojd Rajt"], a: 0, c: "Umetnost"},
+    {q: "Šta je Dišanov 'Ready-made'?", options: ["Umetnost kao gotov predmet", "Kopija dela", "Metalna skulptura", "Digitalno"], a: 0, c: "Umetnost"},
+    {q: "Umetnost lepog pisanja je:", options: ["Kaligrafija", "Tipografija", "Paleografija", "Epigrafika"], a: 0, c: "Umetnost"},
+    {q: "Koja metoda koristi 'automatizam'?", options: ["Nadrealizam", "Kubizam", "Realizam", "Pop-art"], a: 0, c: "Umetnost"},
+    {q: "Šta je 'anamorfoza'?", options: ["Iskrivljena slika iz ugla", "Normalna perspektiva", "Slab kvalitet", "Zamućenje"], a: 0, c: "Umetnost"},
+    {q: "Koji slikar ima plavi i ružičasti period?", options: ["Pablo Pikaso", "Anri Matis", "Salvador Dali", "Pol Sezan"], a: 0, c: "Umetnost"},
+    {q: "Šta je 'imprimatura'?", options: ["Prvi sloj boje na podlozi", "Završni lak", "Skica", "Pigment"], a: 0, c: "Umetnost"},
+    {q: "Ko je projektovao kapelu u Ronšanu?", options: ["Le Korbizje", "Mikelanđelo", "Gaudí", "Bernini"], a: 0, c: "Umetnost"},
+    {q: "Šta definiše minimalizam 60-ih?", options: ["Redukcija na oblike", "Emocionalnost", "Narativnost", "Složenost"], a: 0, c: "Umetnost"},
+    {q: "Najdekorativniji stil stubova?", options: ["Korintski", "Dorski", "Jonski", "Toskanski"], a: 0, c: "Umetnost"},
+    {q: "Šta je diptih?", options: ["Slika na dve ploče", "Slika na tri ploče", "Crtež", "Vajanje"], a: 0, c: "Umetnost"},
+    {q: "Osnivač suprematizma?", options: ["Kazimir Maljevič", "Kandinski", "Tatlin", "Rodčenko"], a: 0, c: "Umetnost"},
+
+    // SRPSKA KNJIŽEVNOST (25)
+    {q: "Pravac koji teži objektivnosti?", options: ["Realizam", "Romantizam", "Moderna", "Sentimentalizam"], a: 0, c: "Srpska književnost"},
+    {q: "Koja je stihovana drama?", options: ["Gorski vijenac", "Koštana", "Sumnjivo lice", "Koreni"], a: 0, c: "Srpska književnost"},
+    {q: "Junak 'Derviša i smrti'?", options: ["Ahmed Nurudin", "Hasan", "Mula Jusuf", "Muhamed"], a: 0, c: "Srpska književnost"},
+    {q: "Šta simbolizuje most?", options: ["Trajanje i povezivanje", "Prolaznost", "Rat", "Smrt"], a: 0, c: "Srpska književnost"},
+    {q: "Karakteristika moderne (Dučić/Rakić)?", options: ["Estetizam i forma", "Politika", "Jezik", "Racionalizam"], a: 0, c: "Srpska književnost"},
+    {q: "Autor 'Balkan Ekspresa'?", options: ["Gordan Mihić", "Dušan Kovačević", "Branislav Nušić", "Aleksandar Popović"], a: 0, c: "Srpska književnost"},
+    {q: "Šta je 'antijunak' kod Kiša?", options: ["Lik bez vrlina", "Pozitivac", "Istorija", "Heroj"], a: 0, c: "Srpska književnost"},
+    {q: "Tema 'Seoba'?", options: ["Bezizlaznost", "Uspeh", "Ljubav", "Pobeda"], a: 0, c: "Srpska književnost"},
+    {q: "Ko je napisao 'Pokondirenu tikvu'?", options: ["Jovan Sterija Popović", "Branislav Nušić", "Stevan Sremac", "Petar Kočić"], a: 0, c: "Srpska književnost"},
+    {q: "Šta znači 'hermetičnost'?", options: ["Zatvorenost značenja", "Jasnoća", "Patriotizam", "Humor"], a: 0, c: "Srpska književnost"},
+    {q: "Zbirka magijskog realizma?", options: ["Vasko Popa - Kora", "Dis", "Dučić", "Rakić"], a: 0, c: "Srpska književnost"},
+    {q: "Predmet satire u 'Jazavcu'?", options: ["Austrougarska vlast", "Seljaštvo", "Crkva", "Obrazovanje"], a: 0, c: "Srpska književnost"},
+    {q: "Autor 'Grobnice za Borisa Davidoviča'?", options: ["Danilo Kiš", "Ivo Andrić", "Meša Selimović", "Dobrica Ćosić"], a: 0, c: "Srpska književnost"},
+    {q: "Ciklus romana Ćosića?", options: ["Vreme smrti", "Koreni", "Bajka", "Grešnik"], a: 0, c: "Srpska književnost"},
+    {q: "Uveo psihološki realizam?", options: ["Laza Lazarević", "Stevan Sremac", "Branislav Nušić", "Petar Kočić"], a: 0, c: "Srpska književnost"},
+    {q: "Šta je 'kolo' u epskoj poeziji?", options: ["Mesto za saopštavanje", "Ples", "Kraj", "Uvod"], a: 0, c: "Srpska književnost"},
+    {q: "Autor 'Hajduka'?", options: ["Branislav Nušić", "Jovan Sterija Popović", "Stevan Sremac", "Petar Kočić"], a: 0, c: "Srpska književnost"},
+    {q: "Šta znači 'ludizam' kod Nušića?", options: ["Igra i humor", "Tragedija", "Ozbiljnost", "Metafizika"], a: 0, c: "Srpska književnost"},
+    {q: "Autor 'Proklete avlije'?", options: ["Ivo Andrić", "Meša Selimović", "Danilo Kiš", "Miloš Crnjanski"], a: 0, c: "Srpska književnost"},
+    {q: "Pisac poznat po ironiji?", options: ["Radoje Domanović", "Laza Lazarević", "Janko Veselinović", "Simo Matavulj"], a: 0, c: "Srpska književnost"},
+    {q: "Šta je 'manirizam' kod M. Pavlovića?", options: ["Složenost izraza", "Jednostavnost", "Patetika", "Zastarelost"], a: 0, c: "Srpska književnost"},
+    {q: "Autor 'Kad su cvetale tikve'?", options: ["Dragoslav Mihailović", "Dobrica Ćosić", "Borislav Pekić", "Danilo Kiš"], a: 0, c: "Srpska književnost"},
+    {q: "Simbolizam u Disovoj poeziji?", options: ["Snovi i podsvest", "Realnost", "Socijalno", "Zavičaj"], a: 0, c: "Srpska književnost"},
+    {q: "Šta je vukova reforma?", options: ["Standardizacija jezika", "Pisanje", "Latinica", "Prevod"], a: 0, c: "Srpska književnost"},
+    {q: "Autor 'Na Drini ćuprija'?", options: ["Ivo Andrić", "Meša Selimović", "Dobrica Ćosić", "Miloš Crnjanski"], a: 0, c: "Srpska književnost"},
+
+    // ISTORIJA I POLITIKA (40)
+    {q: "Šta je 'Habeas corpus'?", options: ["Pravo na fer proces", "Zakon o porezu", "Crkveni akt", "Trgovački ugovor"], a: 0, c: "Istorija"},
+    {q: "Koji je sistem bio 'Hladni rat'?", options: ["Bipolarni svet", "Monarhija", "Teokratija", "Anarhija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Magna Carta Libertatum'?", options: ["Ograničenje kraljevske vlasti", "Ustav", "Verski dekret", "Povelja o trgovini"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Realpolitik'?", options: ["Politika zasnovana na interesima", "Ideologija", "Utopija", "Populizam"], a: 0, c: "Istorija"},
+    {q: "Šta je bio 'Maršalov plan'?", options: ["Obnova Evrope", "Ratni plan", "Trgovinski blok", "Nuklearni program"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Prosvetiteljski apsolutizam'?", options: ["Vladavina u duhu razuma", "Diktatura", "Religijska vlast", "Demokratija"], a: 0, c: "Istorija"},
+    {q: "Šta znači termin 'dijaspora'?", options: ["Rasejanje naroda", "Država", "Grad", "Tržište"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Vestfalski mir'?", options: ["Suverenost država", "Kraj rata", "Trgovinski sporazum", "Verski zakon"], a: 0, c: "Istorija"},
+    {q: "Koji je cilj 'Pokreta nesvrstanih'?", options: ["Odstupanje od blokova", "Savez sa SAD", "Savez sa SSSR", "Ekspanzija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Industralizacija'?", options: ["Prelazak na mašinsku proizvodnju", "Poljoprivreda", "Trgovina", "Zanatstvo"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Feudalizam'?", options: ["Zavisnost kmetova o gospodaru", "Demokratija", "Kapitalizam", "Socijalizam"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Totalitarizam'?", options: ["Potpuna kontrola države", "Demokratija", "Ograničena vlast", "Anarhija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Dekolonizacija'?", options: ["Osamostaljivanje kolonija", "Kolonijalna vlast", "Sklapanje saveza", "Rat"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Povelja UN'?", options: ["Osnivački akt organizacije", "Zakon države", "Trgovinski ugovor", "Mir"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Aparthejd'?", options: ["Segregacija", "Demokratija", "Sloboda", "Pravda"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Ekumenizam'?", options: ["Ujedinjenje crkava", "Podela", "Rat", "Država"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Sekularizam'?", options: ["Odvajanje crkve i države", "Teokratija", "Religija", "Monarhija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Laissez-faire'?", options: ["Ekonomski liberalizam", "Intervencionizam", "Socijalizam", "Feudalizam"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Oligarhija'?", options: ["Vlast manjine", "Vlast naroda", "Jedan vladar", "Bez vlasti"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Merkantilizam'?", options: ["Zaštita domaće trgovine", "Slobodna trgovina", "Socijalizam", "Poljoprivreda"], a: 0, c: "Istorija"},
+    {q: "Koja država je bila centar 'Reforme'?", options: ["Nemačka", "Francuska", "Španija", "Italija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Konstitucionalizam'?", options: ["Vlast po ustavu", "Absolutizam", "Diktatura", "Religija"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Socijaldemokratija'?", options: ["Spoj socijalnih prava i demokratije", "Komunizam", "Kapitalizam", "Anarhija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Suverenitet'?", options: ["Vrhovna vlast", "Potčinjenost", "Zavisnost", "Sloboda"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Diplomatija'?", options: ["Pregovaranje između država", "Rat", "Trgovina", "Propaganda"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Pax Romana'?", options: ["Rimska stabilnost", "Rimska vojska", "Rimska umetnost", "Rimska religija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Renasanse'?", options: ["Preporod antike", "Mračni srednji vek", "Rat", "Zanat"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Teokratija'?", options: ["Vlast verskih vođa", "Demokratija", "Diktatura", "Socijalizam"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Nacionalizam'?", options: ["Ideologija nacije", "Liberalizam", "Socijalizam", "Anarhija"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Globalizacija'?", options: ["Povezivanje sveta", "Izolacija", "Rat", "Država"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Jalta konferencija'?", options: ["Dogovor o posleratnoj podeli", "Mir", "Trgovina", "Sport"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Hegemonija'?", options: ["Nadmoć", "Jednakost", "Slabost", "Rat"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Plebiscit'?", options: ["Glasanje naroda", "Sud", "Zakon", "Vojna akcija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Revolucija'?", options: ["Korenita promena", "Spori napredak", "Stagnacija", "Rat"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Liberalizam'?", options: ["Sloboda pojedinca", "Totalitarizam", "Konzervativizam", "Religija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Imperijalizam'?", options: ["Širenje uticaja", "Izolacija", "Demokratija", "Socijalizam"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Konzervativizam'?", options: ["Očuvanje tradicije", "Revolucija", "Liberalizam", "Anarhija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Parlamentarizam'?", options: ["Vlast parlamenta", "Diktatura", "Teokratija", "Monarhija"], a: 0, c: "Istorija"},
+    {q: "Šta je 'Protokol'?", options: ["Pravila ponašanja", "Zakon", "Ugovor", "Rat"], a: 0, c: "Istorija"},
+    {q: "Šta znači 'Legalitet'?", options: ["Zakonitost", "Pravda", "Sloboda", "Moral"], a: 0, c: "Istorija"},
+
+    // SOCIOLOGIJA I FILOZOFIJA (40)
+    {q: "Šta je 'Anomija' (Dirkem)?", options: ["Stanje dezorganizacije", "Sreća", "Klasa", "Red"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Otuđenje' (Marks)?", options: ["Odvajanje čoveka od rada", "Sloboda", "Bogatstvo", "Prijateljstvo"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Habitus' (Burdije)?", options: ["Stečene dispozicije", "Genetika", "Obrazovanje", "Novac"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Verstehen' (Veber)?", options: ["Razumevanje", "Posmatranje", "Statistika", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Socijalna stratifikacija'?", options: ["Društvena slojevitost", "Jednakost", "Sloboda", "Haos"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Društveni ugovor' (Ruso)?", options: ["Dogovor o vlasti", "Ugovor o radu", "Trgovina", "Prijateljstvo"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Sekularizacija'?", options: ["Smanjenje uticaja religije", "Povećanje", "Rat", "Država"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Kolektivna svest'?", options: ["Zajednička verovanja", "Individualizam", "Sloboda", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Socijalizacija'?", options: ["Usvajanje normi", "Izolacija", "Rad", "Trgovina"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Interakcionizam'?", options: ["Fokus na međuljudske odnose", "Sistemska teorija", "Ekonomija", "Politika"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Kultura'?", options: ["Sveukupnost duhovnih dobara", "Umetnost", "Obrazovanje", "Ponašanje"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Etnocentrizam'?", options: ["Sopstvena kultura kao centar", "Razumevanje", "Sloboda", "Pravda"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Status'?", options: ["Položaj u društvu", "Novac", "Moć", "Slava"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Uloga'?", options: ["Ponašanje očekivano od statusa", "Zanimanje", "Novac", "Prijateljstvo"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Mobilnost'?", options: ["Promena društvenog položaja", "Putovanje", "Rad", "Novac"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Biokratija'?", options: ["Vlast života", "Vlast ljudi", "Vlast novca", "Bez vlasti"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Empirizam'?", options: ["Znanje iz iskustva", "Racionalizam", "Religija", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Idealizam'?", options: ["Ideja kao osnov realnosti", "Materijalizam", "Religija", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Materijalizam'?", options: ["Materija kao osnov", "Idealizam", "Religija", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Egzistencijalizam'?", options: ["Sloboda i odgovornost pojedinca", "Sudbina", "Religija", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Fenomenologija'?", options: ["Proučavanje iskustva", "Proučavanje stvari", "Rat", "Država"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Logika'?", options: ["Nauka o pravilnom mišljenju", "Nauka o jeziku", "Nauka o prirodi", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Etika'?", options: ["Nauka o moralu", "Nauka o pravu", "Nauka o prirodi", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Estetika'?", options: ["Nauka o lepom", "Nauka o umetnosti", "Rat", "Država"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Metafizika'?", options: ["Proučavanje bića", "Nauka o prirodi", "Rat", "Država"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Dijalektika'?", options: ["Razvoj kroz suprotnosti", "Logika", "Pravda", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Racionalizam'?", options: ["Znanje iz razuma", "Empirizam", "Religija", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Dogmatizam'?", options: ["Prihvatanje bez preispitivanja", "Sloboda", "Kritika", "Sumnja"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Skepticizam'?", options: ["Sumnja u znanje", "Dogmatizam", "Religija", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Determinizam'?", options: ["Sve ima uzrok", "Slobodna volja", "Slučajnost", "Haos"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Utilitarizam'?", options: ["Najveća korist za najveći broj", "Egoizam", "Religija", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Humanizam'?", options: ["Vrednost čoveka", "Bog", "Priroda", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Panteizam'?", options: ["Bog je u svemu", "Politeizam", "Ateizam", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je ' Nihilizam'?", options: ["Poricanje vrednosti", "Moral", "Religija", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Dualizam'?", options: ["Postojanje dve suštine", "Monizam", "Religija", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Monizam'?", options: ["Sve potiče iz jednog izvora", "Dualizam", "Religija", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Kategorija'?", options: ["Osnovni pojam", "Zakon", "Pravilo", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Aksiom'?", options: ["Očigledna istina", "Hipoteza", "Pitanje", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta znači 'Paradoks'?", options: ["Protivurečnost", "Istina", "Zakon", "Rat"], a: 0, c: "Sociologija"},
+    {q: "Šta je 'Silogizam'?", options: ["Deduktivni zaključak", "Indukcija", "Pravilo", "Rat"], a: 0, c: "Sociologija"},
+
+    // SPORT I NAUKA (40)
+    {q: "Šta je 'ofside' u fudbalu?", options: ["Nedozvoljena pozicija", "Faul", "Gol", "Korner"], a: 0, c: "Sport"},
+    {q: "Koji je cilj 'šaha'?", options: ["Matirati kralja", "Ubiti protivnika", "Osvojiti polja", "Vreme"], a: 0, c: "Sport"},
+    {q: "Šta znači 'ATP' u tenisu?", options: ["Asocijacija tenisera", "Pravilo", "Turnir", "Nagrada"], a: 0, c: "Sport"},
+    {q: "Šta je 'doping'?", options: ["Nedozvoljena sredstva", "Trening", "Dijeta", "Odmor"], a: 0, c: "Sport"},
+    {q: "Šta je 'maraton'?", options: ["Trka na 42.195 km", "Sprint", "Štafeta", "Skok"], a: 0, c: "Sport"},
+    {q: "Koja je osnova 'olimpizma'?", options: ["Mir i takmičenje", "Rat", "Novac", "Slava"], a: 0, c: "Sport"},
+    {q: "Šta je 'triatlon'?", options: ["Plivanje, biciklizam, trčanje", "Skok, bacanje, trčanje", "Fudbal, košarka, tenis", "Šah"], a: 0, c: "Sport"},
+    {q: "Šta znači 'fair play'?", options: ["Poštena igra", "Pobeda po svaku cenu", "Prevara", "Rat"], a: 0, c: "Sport"},
+    {q: "Šta je 'finta'?", options: ["Varka telom", "Pas", "Šut", "Gol"], a: 0, c: "Sport"},
+    {q: "Šta znači 'hronometar'?", options: ["Merenje vremena", "Brzina", "Udaljenost", "Težina"], a: 0, c: "Sport"},
+    {q: "Šta je 'fotosinteza'?", options: ["Pretvaranje svetlosti u energiju", "Disanje", "Jedenje", "Spavanje"], a: 0, c: "Nauka"},
+    {q: "Šta je 'genom'?", options: ["Skup gena", "Ćelija", "Organ", "Tkivo"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'kvant'?", options: ["Najmanja količina energije", "Atom", "Molekul", "Težina"], a: 0, c: "Nauka"},
+    {q: "Šta je 'entropija'?", options: ["Mera nereda", "Mera reda", "Energija", "Masa"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'evolucija'?", options: ["Postepeni razvoj vrsta", "Stvaranje", "Nestanak", "Stagnacija"], a: 0, c: "Nauka"},
+    {q: "Šta je 'gravitacija'?", options: ["Privlačna sila masa", "Odbijanje", "Energija", "Svetlost"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'relativitet'?", options: ["Zavisnost od posmatrača", "Apsolutnost", "Vreme", "Prostor"], a: 0, c: "Nauka"},
+    {q: "Šta je 'atom'?", options: ["Osnovna čestica materije", "Organ", "Ćelija", "Energija"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'molekul'?", options: ["Grupa atoma", "Atom", "Ćelija", "Organ"], a: 0, c: "Nauka"},
+    {q: "Šta je 'DNK'?", options: ["Nosilac genetske informacije", "Protein", "Šećer", "Mast"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'vakuum'?", options: ["Odsustvo materije", "Vazduh", "Voda", "Zemlja"], a: 0, c: "Nauka"},
+    {q: "Šta je 'plazma'?", options: ["Jonizovani gas", "Tečnost", "Čvrsto", "Gas"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'sinteza'?", options: ["Spajanje delova", "Razdvajanje", "Analiza", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta je 'analiza'?", options: ["Razdvajanje na delove", "Spajanje", "Sinteza", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'hipoteza'?", options: ["Pretpostavka", "Činjenica", "Zakon", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta je 'teorija'?", options: ["Sistem znanja", "Pretpostavka", "Slučajnost", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'zakon'?", options: ["Opšte pravilo", "Izuzetak", "Pretpostavka", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta je 'metoda'?", options: ["Način istraživanja", "Cilj", "Rezultat", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'validnost'?", options: ["Ispravnost", "Pogrešnost", "Slučajnost", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta je 'varijabla'?", options: ["Promenljiva vrednost", "Konstanta", "Broj", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'korelacija'?", options: ["Povezanost pojava", "Nezavisnost", "Slučajnost", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta je 'statistika'?", options: ["Nauka o podacima", "Matematika", "Fizika", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'algoritam'?", options: ["Procedura rešavanja", "Formula", "Broj", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta je 'softver'?", options: ["Programi", "Hardver", "Uređaj", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'hardver'?", options: ["Fizički uređaji", "Softver", "Programi", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta je 'internet'?", options: ["Globalna mreža", "Kompjuter", "Program", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'binarni sistem'?", options: ["Sistem 0 i 1", "Decimalni sistem", "Broj", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta je 'veštačka inteligencija'?", options: ["Mašinsko učenje", "Čovek", "Životinja", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta znači 'robotika'?", options: ["Nauka o robotima", "Biologija", "Fizika", "Rat"], a: 0, c: "Nauka"},
+    {q: "Šta je 'bioetika'?", options: ["Etika u nauci o životu", "Pravo", "Politika", "Rat"], a: 0, c: "Nauka"}
+];
+
+        let cur = 0, score = 0, answered = false;
+        questions.sort(() => Math.random() - 0.5);
+
+        function load() {
+            answered = false; document.getElementById("next").disabled = true;
+            const q = questions[cur];
+            document.getElementById("question").innerText = q.q;
+            const o = document.getElementById("options"); o.innerHTML = "";
+            q.options.forEach((txt, i) => {
+                const d = document.createElement("div"); d.className = "opt"; d.innerText = txt;
+                d.onclick = () => {
+                    if(answered) return; answered = true;
+                    if(i === q.answer) { d.classList.add("correct"); score++; }
+                    else { d.classList.add("incorrect"); o.children[q.answer].classList.add("correct"); }
+                    document.getElementById("next").disabled = false;
+                }; o.appendChild(d);
+            });
+        }
+        document.getElementById("next").onclick = () => {
+            cur++; if(cur < questions.length) load();
+            else document.body.innerHTML = `<h1 style="color:white; text-align:center;">Kraj! Rezultat: ${score}/${questions.length}</h1><button onclick="location.reload()">Ponovo</button>`;
+        }; load();
+    </script>
+</body>
+</html>
